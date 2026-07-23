@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MovementProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/topdown_movement_2d/scripts/MovementProfile.cs" id="1_movement_profile"]
+
+[resource]
+script = ExtResource("1_movement_profile")
+MaxSpeed = 300.0
+Acceleration = 2000.0
+Friction = 1800.0
+DeadZone = 0.15
+RotateToDirection = false
+RotationSpeed = 10.0
+AllowDiagonalNormalization = true

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://gyvf65qu1rh7"]
+
+[ext_resource type="Script" uid="uid://brvhvfcwbn4c3" path="res://addons/topdown_movement_2d/scripts/TopDownMovementComponent.cs" id="1_component"]
+[ext_resource type="Resource" path="res://addons/topdown_movement_2d/resources/default_movement_profile.tres" id="2_profile"]
+
+[node name="TopDownMovementComponent" type="Node" unique_id=567174571]
+script = ExtResource("1_component")
+Profile = ExtResource("2_profile")
+VirtualJoystickPath = NodePath(".")
+ForceShowJoystick = true

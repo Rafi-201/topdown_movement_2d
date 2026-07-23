@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://40do27ttuo3b"]
+
+[ext_resource type="PackedScene" uid="uid://gyvf65qu1rh7" path="res://addons/topdown_movement_2d/scenes/topdown_movement_component.tscn" id="1_movement"]
+[ext_resource type="Resource" path="res://addons/topdown_movement_2d/resources/default_movement_profile.tres" id="2_g3jf7"]
+[ext_resource type="PackedScene" uid="uid://b8ke63v62lm1r" path="res://addons/topdown_movement_2d/scenes/virtual_joystick.tscn" id="2_joystick"]
+[ext_resource type="Script" uid="uid://dig3k6btp3b8o" path="res://addons/topdown_movement_2d/examples/Player.cs" id="3_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(64, 400)
+
+[node name="DemoScene" type="Node2D" unique_id=782786852]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=299091828]
+script = ExtResource("3_player")
+Profile = ExtResource("2_g3jf7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1451082692]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Body" type="Polygon2D" parent="Player" unique_id=1113104099]
+color = Color(0.11444845, 0.2073093, 0.15725198, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="FacingIndicator" type="Polygon2D" parent="Player" unique_id=42944335]
+polygon = PackedVector2Array(20, 0, 8, -6, 8, 6)
+
+[node name="TopDownMovementComponent" parent="Player" unique_id=1665896444 instance=ExtResource("1_movement")]
+VirtualJoystickPath = NodePath("../../HUD/VirtualJoystick")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1018570655]
+position = Vector2(200, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2098784660]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1127706792]
+
+[node name="VirtualJoystick" parent="HUD" unique_id=1023629726 instance=ExtResource("2_joystick")]
+
+[node name="StateLabel" type="Label" parent="HUD" unique_id=345786434]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 240.0
+offset_bottom = 48.0
+text = "state: idle"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1827058991]
