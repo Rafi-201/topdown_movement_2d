@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(where godot *)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet build *)",
+      "Bash(echo \"---grep exit: $?---\")"
+    ]
+  }
+}
